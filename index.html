@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gerenciador de Banca - @CEOINOVAX</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="./style/style.css" />
+
+    <!-- Chart.js via CDN (usado para o gráfico de saldo diário) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app-container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo-circle">R</div>
+          <div>
+            <h1>Gerenciamento</h1>
+            <small>Criado por Ryan Rodrigues</small>
+          </div>
+        </div>
+        <div class="disclaimer">
+          <strong>Aviso:</strong> ferramenta educativa. Sempre respeite o
+          gerenciamento
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <!-- CONTROLES GERAIS -->
+        <section class="card controls">
+          <h2>Configurações da Banca</h2>
+          <div class="form-row">
+            <label>Valor inicial da banca (R$)</label>
+            <input id="initialBankroll" type="number" min="0" step="0.01" />
+          </div>
+          <div class="form-row">
+            <label>% padrão por dia (ex.: 30 = 30%)</label>
+            <input
+              id="defaultPercent"
+              type="number"
+              min="0"
+              step="0.01"
+              value="1"
+            />
+          </div>
+          <div class="form-row">
+            <label>Máximo de martingales por sequência</label>
+            <input
+              id="maxMartingale"
+              type="number"
+              min="0"
+              step="1"
+              value="2"
+            />
+          </div>
+          <div class="form-row">
+            <label>Quantas "cores" (apostas) planejar por dia</label>
+            <input id="colorsPerDay" type="number" min="1" step="1" value="3" />
+          </div>
+
+          <div class="row buttons-row">
+            <button id="btnSaveConfig">Salvar Configurações</button>
+            <button id="btnResetAll" class="danger">Resetar Tudo</button>
+          </div>
+          <p class="help">
+            As configurações definem percentuais e limites usados para calcular
+            sugeridas entradas/martingale.
+          </p>
+        </section>
+
+        <!-- ADICIONAR DIA / REGISTRAR APOSTAS -->
+        <section class="card day-manager">
+          <h2>Registrar Dia e Entradas</h2>
+
+          <div class="form-row">
+            <label>Data do dia</label>
+            <input id="dayDate" type="date" />
+          </div>
+
+          <div class="form-row">
+            <label>Quantas apostas (cores) hoje</label>
+            <input
+              id="dayEntriesCount"
+              type="number"
+              min="1"
+              step="1"
+              value="3"
+            />
+          </div>
+
+          <div class="form-row">
+            <label>Usar Martingale (por sequência)?</label>
+            <select id="dayUseMartingale">
+              <option value="no">Não</option>
+              <option value="yes">Sim</option>
+            </select>
+          </div>
+
+          <div class="row buttons-row">
+            <button id="btnCreateDay">Criar Dia</button>
+            <button id="btnAutoSuggest">Sugerir Entradas</button>
+          </div>
+
+          <hr />
+
+          <div id="dayListContainer">
+            <!-- Aqui aparecerão os dias criados e seus detalhes -->
+          </div>
+        </section>
+
+        <!-- RESUMO E GRÁFICO -->
+        <section class="card summary">
+          <h2>Resumo & Gráfico</h2>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <div class="stat-label">Banca Inicial</div>
+              <div id="statInitial" class="stat-value">R$ 0,00</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Banca Atual</div>
+              <div id="statCurrent" class="stat-value">R$ 0,00</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Dia Atual</div>
+              <div id="statDays" class="stat-value">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">ROI Aproximado</div>
+              <div id="statROI" class="stat-value">0%</div>
+            </div>
+          </div>
+
+          <h3>Projeção de 30 dias</h3>
+          <table id="projectionTable" class="bets-table">
+            <thead>
+              <tr>
+                <th>Dia</th>
+                <th>Data</th>
+                <th>Banca Final Projetada</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+          <div class="row buttons-row">
+            <button id="btnExportCSV">Exportar CSV</button>
+            <input id="importFile" type="file" accept=".csv" />
+          </div>
+
+          <p class="help">
+            O gráfico mostra o saldo final de cada dia registrado.
+          </p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <small
+          >Feito para gerenciamento pessoal — não é ligação ao site
+          Blaze.</small
+        >
+      </footer>
+    </div>
+
+    <!-- Script principal -->
+    <script src="./javascript/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+/* styles.css
+   Estilo inspirado na estética do site Blaze: fundo escuro, destaques neon.
+   Comentários em PT-BR para facilitar alterações.
+*/
+
+:root {
+  --bg: #0b0f12;
+  --card: #0f1417;
+  --muted: #9aa5ad;
+  --accent: #00e6a8; /* verde neon */
+  --accent-2: #ff5b84; /* rosa para contrastes */
+  --glass: rgba(255, 255, 255, 0.03);
+  --danger: #ff3b3b;
+  --radius: 14px;
+  --padding: 16px;
+  --text: #e6eef1;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, InterVar, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #030405 0%, #071018 100%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Container principal */
+.app-container {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 18px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.logo-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #02110b;
+  font-size: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.topbar small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Grid principal */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(220px, auto);
+  gap: 18px;
+}
+
+/* Cards */
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.015)
+  );
+  border-radius: var(--radius);
+  padding: var(--padding);
+  box-shadow: 0 6px 30px rgba(2, 6, 12, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Make summary larger */
+.summary {
+  grid-row: span 2;
+}
+
+/* Form rows */
+.form-row {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.form-row label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+input[type="number"],
+input[type="date"],
+select {
+  background: var(--glass);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 10px;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+}
+input[type="file"] {
+  color: var(--muted);
+}
+
+/* Buttons */
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.buttons-row {
+  margin-top: 6px;
+}
+button {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #02110b;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+button:hover {
+  transform: translateY(-2px);
+}
+button.danger {
+  background: linear-gradient(90deg, var(--danger), #ff7b7b);
+  color: white;
+}
+
+.help {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Day list */
+.day-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0.02)
+  );
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  margin-bottom: 10px;
+}
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.day-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+.bets-table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+.bets-table th,
+.bets-table td {
+  padding: 8px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+}
+.small-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stat {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px;
+  border-radius: 10px;
+}
+.stat-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.stat-value {
+  font-weight: 700;
+  font-size: 18px;
+  margin-top: 6px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Linha verde quando banca atual >= banca projetada */
+tr.reached {
+  background-color: rgba(0, 230, 168, 0.15);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    grid-row: auto;
+  }
+}
